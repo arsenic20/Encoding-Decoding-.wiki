@@ -166,7 +166,43 @@ fun ItemListScreen(
     }
 }
 
-**### **### //ItemListCard****
+`**### //ItemCard**`
+
+@OptIn(ExperimentalGlideComposeApi::class)
+@Composable
+fun ItemCard(item: Anime, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            GlideImage(
+                model = item.images.jpg.image_url,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .size(200.dp)
+            )
+            Text(
+                text = item.rating?: "NA",
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+    }
+}
+
+**### //ItemCard**
+
+
+@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun ItemCard(item: Anime, modifier: Modifier = Modifier) {
 //show
@@ -197,14 +233,6 @@ fun ItemCard(item: Anime, modifier: Modifier = Modifier) {
         }
     }
 }
-
-
-
-
-
-
-
-
 
 
 
